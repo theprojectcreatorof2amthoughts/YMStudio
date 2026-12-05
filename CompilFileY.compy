@@ -19,7 +19,7 @@ build/main.o > build main.ycpp msc/mscarrangement.hlypp msc/mscaudio.hlypp msc/m
 
 objcomp > build/main.o
 
-!#(TARGET) > !#(OBJ)
+ymstudio.lef > !#(OBJ)
 	!#(SHY) -o !#(TARGET) !#(OBJ)
 
 maincomp > !#(TARGET)
