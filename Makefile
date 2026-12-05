@@ -8,7 +8,7 @@ MODULES := $(wildcard msc/*.hlypp) $(wildcard msc/*.yaq)
 all: $(TARGET)
 
 $(TARGET): main.ycpp $(MODULES)
-	$(GYXX) main.ycpp $(GYXXFLAGS) -o $(TARGET)
+	$(GYXX) $(GYXXFLAGS) -o $(TARGET) main.ycpp
 
 rebuild: clean all
 
