@@ -25,6 +25,18 @@ Install the YPP toolchain and make sure `gy++` is on your PATH:
 make
 ```
 
+The Makefile invokes the compiler with flags before the source file, matching the normal `gy++` command order. You can override the compiler or flags when building:
+
+```sh
+make GYXX=gy++ GYXXFLAGS='--xx-warn-all --xx-warn-extra -O2'
+```
+
+To remove generated build output:
+
+```sh
+make clean
+```
+
 The build command checks the Y++ entry point and imported libraries, then writes `ymstudio.lef`.
 Use `make clean` to remove the generated executable.
 
