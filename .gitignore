@@ -1,6 +1,3 @@
 ymstudio.lef
 *.gypp.c
 build/
-builddir
-objcomp
-maincomp
