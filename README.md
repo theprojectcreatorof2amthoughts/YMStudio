@@ -1,6 +1,6 @@
 # YMStudio
 
-YMStudio is an experimental digital-audio-workstation application written in YXX/Y++.
+YMStudio is an experimental digital-audio-workstation application written in Y++.
 
 ## Language rule
 
@@ -15,30 +15,35 @@ There are no C or C++ application source files in this repository. Native platfo
 
 - `main.ycpp` — application entry point and module loading.
 - `msc/` — Music Studio Core modules.
-- `Makefile` — builds the project with `gy++`.
+- `CompilFileY.compy` — YComp build configuration.
 
 ## Build
 
-Install the YPP toolchain and make sure `gy++` is on your PATH:
+Install **YComp** and the **YPP toolchain** and make sure both `ycomp` and `gy++` are on your PATH.
+
+Run the default build:
 
 ```sh
-make
+ycomp
 ```
 
-The Makefile invokes the compiler with flags before the source file, matching the normal `gy++` command order. You can override the compiler or flags when building:
+The build configuration uses YComp to coordinate the build and `gy++` to compile and link the Y++ program. It stages `main.ycpp` as `build/main.ysrpp` because the current `gy++` driver accepts the `.ysrpp` source extension; the application source remains `main.ycpp`.
+
+Useful targets:
 
 ```sh
-make GYXX=gy++ GYXXFLAGS='--xx-warn-all --xx-warn-extra -O2'
+ycomp builddir
+ycomp objcomp
+ycomp maincomp
+ycomp clr
+ycomp ins
 ```
 
-To remove generated build output:
-
-```sh
-make clean
-```
-
-The build command checks the Y++ entry point and imported libraries, then writes `ymstudio.lef`.
-Use `make clean` to remove the generated executable.
+- `builddir` creates the build directory.
+- `objcomp` stages the entry source and compiles it to `build/main.o`, checking the imported Y++ modules.
+- `maincomp` links the object into `ymstudio.lef`.
+- `clr` removes generated files and build markers.
+- `ins` copies the executable to `/usr/local/bin/ymstudio` (edit `PREFIX` in `CompilFileY.compy` to change the destination).
 
 ## Application modules
 

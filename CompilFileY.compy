@@ -1,0 +1,32 @@
+SHY -> gy++
+SHYFLAG -> --xx-warn-all --xx-warn-extra -O2
+SRC -> main.ycpp
+YSRC -> build/main.ysrpp
+OBJ -> build/main.o
+TARGET -> ymstudio.lef
+PREFIX -> /usr/local/bin
+
+!$all > maincomp
+
+build >
+	mkdir -p build
+
+builddir > build
+
+build/main.o > build main.ycpp msc/mscarrangement.hlypp msc/mscaudio.hlypp msc/mscdsp.hlypp msc/mscexport.hlypp msc/mscgui.hlypp msc/mscinstrument.hlypp msc/msckey.hlypp msc/mscmain.hlypp msc/mscmixer.hlypp msc/mscpiano.hlypp msc/mscproject.hlypp msc/msctrack.hlypp msc/msctransport.hlypp msc/msctool.yaq
+	cp !#(SRC) !#(YSRC)
+	!#(SHY) !#(SHYFLAG) -c !#(YSRC) -o !#(OBJ)
+
+objcomp > build/main.o
+
+ymstudio.lef > !#(OBJ)
+	!#(SHY) -o !#(TARGET) !#(OBJ)
+
+maincomp > !#(TARGET)
+
+clr >
+	rm -rf build !#(TARGET)
+
+ins > maincomp
+	mkdir -p !#(PREFIX)
+	cp !#(TARGET) !#(PREFIX)/ymstudio
