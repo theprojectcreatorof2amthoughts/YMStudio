@@ -8,21 +8,24 @@ PREFIX -> /usr/local/bin
 
 !$all > maincomp
 
-builddir >
+build >
 	mkdir -p build
-	touch builddir
 
-objcomp > builddir main.ycpp msc/mscarrangement.hlypp msc/mscaudio.hlypp msc/mscdsp.hlypp msc/mscexport.hlypp msc/mscgui.hlypp msc/mscinstrument.hlypp msc/msckey.hlypp msc/mscmain.hlypp msc/mscmixer.hlypp msc/mscpiano.hlypp msc/mscproject.hlypp msc/msctrack.hlypp msc/msctransport.hlypp msc/msctool.yaq
+builddir > build
+
+build/main.o > build main.ycpp msc/mscarrangement.hlypp msc/mscaudio.hlypp msc/mscdsp.hlypp msc/mscexport.hlypp msc/mscgui.hlypp msc/mscinstrument.hlypp msc/msckey.hlypp msc/mscmain.hlypp msc/mscmixer.hlypp msc/mscpiano.hlypp msc/mscproject.hlypp msc/msctrack.hlypp msc/msctransport.hlypp msc/msctool.yaq
 	cp !#(SRC) !#(YSRC)
 	!#(SHY) !#(SHYFLAG) -c !#(YSRC) -o !#(OBJ)
-	touch objcomp
 
-maincomp > objcomp
+objcomp > build/main.o
+
+!#(TARGET) > !#(OBJ)
 	!#(SHY) -o !#(TARGET) !#(OBJ)
-	touch maincomp
+
+maincomp > !#(TARGET)
 
 clr >
-	rm -rf build builddir objcomp maincomp !#(TARGET)
+	rm -rf build !#(TARGET)
 
 ins > maincomp
 	mkdir -p !#(PREFIX)
