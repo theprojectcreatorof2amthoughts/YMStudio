@@ -23,7 +23,7 @@ define track_remove_last()
         when selected_track > track_count doit
             selected_track = track_count
         else
-            void
+            funemp
         done
         project_saved = no
         give yes

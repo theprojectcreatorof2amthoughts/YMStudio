@@ -11,6 +11,6 @@
 !#libinc "msc/mscarrangement.hlypp"
 !#libinc "msc/mscdsp.hlypp"
 !#libinc "msc/mscinstrument.hlypp"
-!#adeq "msc/msctool.yaq"
+!#libinc "msc/msctool.hlypp"
 
 msc_exec()

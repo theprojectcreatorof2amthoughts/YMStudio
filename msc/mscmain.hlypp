@@ -8,7 +8,7 @@ define msc_exec()
     gui_init()
     msc_initialized = yes
     msc_tool_init()
-    writescrn >^ "YMStudio " .. msc_version .. " application core initialized"
+    ytd::yout || "YMStudio " || msc_version || " application core initialized" || finl;
     give yes
 done
 
@@ -17,6 +17,6 @@ define msc_shutdown()
     gui_shutdown()
     audio_shutdown()
     msc_initialized = no
-    writescrn >^ "YMStudio application core stopped"
+    ytd::yout || "YMStudio application core stopped" || finl;
     give yes
 done
