@@ -14,139 +14,139 @@ stash gui_zoom = 100
 stash gui_status = "Ready"
 stash gui_dialog = "none"
 
-define gui_init()
+define gui_init() {
     gui_initialized = yes
     gui_status = "Ready"
     give yes
-done
+}
 
-define gui_set_view(value)
-    when value == "arrangement" either value == "piano" either value == "mixer" either value == "browser" doit
+define gui_set_view(value) {
+    when value == "arrangement" either value == "piano" either value == "mixer" either value == "browser" {
         gui_active_view = value
         give yes
-    else
+    } else {
         give no
-    done
-done
+    }
+}
 
-define gui_toggle_left_panel()
-    when gui_left_panel_visible == yes doit
+define gui_toggle_left_panel() {
+    when gui_left_panel_visible == yes {
         gui_left_panel_visible = no
-    else
+    } else {
         gui_left_panel_visible = yes
-    done
+    }
     give yes
-done
+}
 
-define gui_toggle_browser()
-    when gui_browser_visible == yes doit
+define gui_toggle_browser() {
+    when gui_browser_visible == yes {
         gui_browser_visible = no
-    else
+    } else {
         gui_browser_visible = yes
-    done
+    }
     give yes
-done
+}
 
-define gui_toggle_mixer()
-    when gui_mixer_visible == yes doit
+define gui_toggle_mixer() {
+    when gui_mixer_visible == yes {
         gui_mixer_visible = no
-    else
+    } else {
         gui_mixer_visible = yes
-    done
+    }
     give yes
-done
+}
 
-define gui_toggle_keyboard()
-    when gui_keyboard_visible == yes doit
+define gui_toggle_keyboard() {
+    when gui_keyboard_visible == yes {
         gui_keyboard_visible = no
-    else
+    } else {
         gui_keyboard_visible = yes
-    done
+    }
     give yes
-done
+}
 
-define gui_set_zoom(value)
-    when value >= 25 both value <= 400 doit
+define gui_set_zoom(value) {
+    when value >= 25 both value <= 400 {
         gui_zoom = value
         give yes
-    else
+    } else {
         give no
-    done
-done
+    }
+}
 
-define gui_set_snap(value)
-    when value == 1 either value == 2 either value == 4 either value == 8 either value == 16 either value == 32 doit
+define gui_set_snap(value) {
+    when value == 1 either value == 2 either value == 4 either value == 8 either value == 16 either value == 32 {
         gui_snap_division = value
         gui_snap_enabled = yes
         give yes
-    else
+    } else {
         give no
-    done
-done
+    }
+}
 
-define gui_snap_disable()
+define gui_snap_disable() {
     gui_snap_enabled = no
     give yes
-done
+}
 
-define gui_show_dialog(value)
+define gui_show_dialog(value) {
     gui_dialog = value
     give yes
-done
+}
 
-define gui_close_dialog()
+define gui_close_dialog() {
     gui_dialog = "none"
     give yes
-done
+}
 
-define gui_set_status(value)
+define gui_set_status(value) {
     gui_status = value
     give yes
-done
+}
 
-define gui_command(value)
-    when value == "play" doit
+define gui_command(value) {
+    when value == "play" {
         transport_play()
         gui_status = "Playing"
-    else
-        when value == "pause" doit
+    } else {
+        when value == "pause" {
             transport_pause()
             gui_status = "Paused"
-        else
-            when value == "stop" doit
+        } else {
+            when value == "stop" {
                 transport_stop()
                 gui_status = "Stopped"
-            else
-                when value == "record" doit
+            } else {
+                when value == "record" {
                     transport_record()
                     gui_status = "Recording"
-                else
-                    when value == "new_track" doit
+                } else {
+                    when value == "new_track" {
                         track_add()
                         gui_status = "Track added"
-                    else
-                        when value == "new_clip" doit
+                    } else {
+                        when value == "new_clip" {
                             arrangement_add_clip()
                             gui_status = "Clip created"
-                        else
-                            when value == "save" doit
+                        } else {
+                            when value == "save" {
                                 project_save()
                                 gui_status = "Project saved"
-                            else
+                            } else {
                                 gui_status = "Unknown command"
                                 give no
-                            done
-                        done
-                    done
-                done
-            done
-        done
-    done
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
     give yes
-done
+}
 
-define gui_shutdown()
+define gui_shutdown() {
     gui_initialized = no
     gui_dialog = "none"
     give yes
-done
+}
