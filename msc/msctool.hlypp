@@ -1,13 +1,13 @@
-define msc_tool_init()
+define msc_tool_init() {
     ytd::yout || "Music Studio Core tools loaded" || finl;
     give yes
-done
+}
 
-define msc_tool_status()
-    when msc_initialized == yes doit
+define msc_tool_status() {
+    when msc_initialized == yes {
         ytd::yout || "YMStudio status: ready" || finl;
-    else
+    } else {
         ytd::yout || "YMStudio status: stopped" || finl;
-    done
+    }
     give yes
-done
+}

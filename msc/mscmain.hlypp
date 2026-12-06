@@ -1,7 +1,7 @@
 stash msc_initialized = no
 stash msc_version = "0.3.0"
 
-define msc_exec()
+define msc_exec() {
     project_new()
     audio_configure(44100, 512)
     audio_init()
@@ -10,13 +10,13 @@ define msc_exec()
     msc_tool_init()
     ytd::yout || "YMStudio " || msc_version || " application core initialized" || finl;
     give yes
-done
+}
 
-define msc_shutdown()
+define msc_shutdown() {
     transport_stop()
     gui_shutdown()
     audio_shutdown()
     msc_initialized = no
     ytd::yout || "YMStudio application core stopped" || finl;
     give yes
-done
+}

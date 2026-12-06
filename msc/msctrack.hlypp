@@ -1,33 +1,33 @@
 stash track_count = 0
 stash selected_track = 0
 
-define track_add()
+define track_add() {
     track_count = track_count + 1
     selected_track = track_count
     project_saved = no
     give selected_track
-done
+}
 
-define track_select(index)
-    when index >= 1 both index <= track_count doit
+define track_select(index) {
+    when index >= 1 both index <= track_count {
         selected_track = index
         give yes
-    else
+    } else {
         give no
-    done
-done
+    }
+}
 
-define track_remove_last()
-    when track_count > 0 doit
+define track_remove_last() {
+    when track_count > 0 {
         track_count = track_count - 1
-        when selected_track > track_count doit
+        when selected_track > track_count {
             selected_track = track_count
-        else
-            funemp
-        done
+        } else {
+
+        }
         project_saved = no
         give yes
-    else
+    } else {
         give no
-    done
-done
+    }
+}
