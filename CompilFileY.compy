@@ -13,7 +13,10 @@ build >
 
 builddir > build
 
-build/main.o > build main.ycpp msc/mscarrangement.hlypp msc/mscaudio.hlypp msc/mscdsp.hlypp msc/mscexport.hlypp msc/mscgui.hlypp msc/mscinstrument.hlypp msc/msckey.hlypp msc/mscmain.hlypp msc/mscmixer.hlypp msc/mscpiano.hlypp msc/mscproject.hlypp msc/msctrack.hlypp msc/msctransport.hlypp msc/msctool.yaq
+preflight >
+	python3 tools/check_legacy.py main.ycpp msc/*.hlypp
+
+build/main.o > preflight build main.ycpp msc/mscarrangement.hlypp msc/mscaudio.hlypp msc/mscdsp.hlypp msc/mscexport.hlypp msc/mscgui.hlypp msc/mscinstrument.hlypp msc/msckey.hlypp msc/mscmain.hlypp msc/mscmixer.hlypp msc/mscpiano.hlypp msc/mscproject.hlypp msc/msctool.hlypp msc/msctrack.hlypp msc/msctransport.hlypp
 	cp !#(SRC) !#(YSRC)
 	!#(SHY) !#(SHYFLAG) -c !#(YSRC) -o !#(OBJ)
 
